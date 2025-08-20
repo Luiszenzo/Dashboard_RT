@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MQTT Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="theme-toggle">
+    <button id="theme-toggle-btn" title="Cambiar entre modo claro y oscuro">
+      <i class="fas fa-moon"></i>
+      <span>Modo Oscuro</span>
+    </button>
+  </div>
+  
+  <div class="container">
+    <h1 title="Panel de control para monitoreo de conexiones MQTT"><i class="fas fa-network-wired"></i> MQTT Connection Dashboard</h1>
+    
+    <div class="dashboard-grid">
+      <div class="card connection-details" title="Detalles de la conexión al broker MQTT">
+        <div class="card-header">
+          <i class="fas fa-info-circle"></i>
+          <h2>Connection Details</h2>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Dirección del servidor MQTT"><i class="fas fa-server"></i> Host:</span>
+          <span class="value">l46d1e5e.ala.us-east-1.emqxsl.com</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Puerto de conexión al servidor"><i class="fas fa-plug"></i> Port:</span>
+          <span class="value">8883</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Protocolo de comunicación seguro"><i class="fas fa-shield-alt"></i> Protocol:</span>
+          <span class="value">mqtts</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Nombre de usuario para autenticación"><i class="fas fa-user"></i> Username:</span>
+          <span class="value">big-data-001</span>
+        </div>
+      </div>
+      
+      <div class="card status-container" title="Estado actual de la conexión al broker MQTT">
+        <div class="card-header">
+          <i class="fas fa-signal"></i>
+          <h2>Connection Status</h2>
+        </div>
+        <div id="status-indicator" class="status-unknown" title="Indicador visual del estado de conexión">
+          <i id="status-icon" class="fas fa-question-circle"></i>
+          <span id="status-text">Unknown</span>
+        </div>
+        <div id="error-message" class="error-message" title="Mensaje de error si la conexión falla"></div>
+        <button id="reconnect-btn" class="reconnect-btn" title="Intentar reconectar al broker MQTT">
+          <i class="fas fa-sync-alt"></i> Reconnect
+        </button>
+      </div>
+    </div>
+
+    <!-- Add Student Information Card -->
+    <div class="card student-container" title="Información del estudiante">
+      <div class="card-header">
+        <i class="fas fa-user-graduate"></i>
+        <h2>Student Information</h2>
+      </div>
+      <div class="student-details">
+        <div class="detail-item">
+          <span class="label" title="Matrícula del estudiante"><i class="fas fa-id-card"></i> Matrícula:</span>
+          <span id="student-matricula" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Nombre del estudiante"><i class="fas fa-user"></i> Nombre:</span>
+          <span id="student-name" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Versión del sistema"><i class="fas fa-code-branch"></i> Versión:</span>
+          <span id="system-version" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Dispositivo"><i class="fas fa-microchip"></i> Dispositivo:</span>
+          <span id="system-device" class="value">-</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Motion Data Card -->
+    <div class="card motion-container" title="Información sobre detección de movimiento">
+      <div class="card-header">
+        <i class="fas fa-running"></i>
+        <h2>Motion Detection</h2>
+      </div>
+      <div class="motion-status-container">
+        <div id="motion-status" class="motion-inactive">No Motion</div>
+      </div>
+      <div class="motion-details">
+        <div class="detail-item">
+          <span class="label" title="Matrícula del estudiante"><i class="fas fa-id-badge"></i> Matrícula:</span>
+          <span id="matricula-value" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Contador de movimientos"><i class="fas fa-calculator"></i> Motion Count:</span>
+          <span id="motion-count" class="value">0</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Tiempo desde la detección"><i class="fas fa-clock"></i> Timestamp:</span>
+          <span id="timestamp-value" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Alerta de movimiento"><i class="fas fa-bell"></i> Alert:</span>
+          <span id="alert-value" class="value">No</span>
+        </div>
+        <!-- Remove light sensor data fields -->
+        <!-- 
+        <div class="detail-item">
+          <span class="label" title="Nivel de luz"><i class="fas fa-lightbulb"></i> Light Level:</span>
+          <span id="light-level-value" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Intensidad del LED"><i class="fas fa-sun"></i> LED Intensity:</span>
+          <span id="led-intensity-value" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Valor del potenciómetro"><i class="fas fa-sliders-h"></i> Potentiometer:</span>
+          <span id="potentiometer-value" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Modo automático"><i class="fas fa-magic"></i> Auto Mode:</span>
+          <span id="auto-mode-value" class="value">-</span>
+        </div>
+        -->
+      </div>
+      
+      <!-- Remove the Device Info Section -->
+      <!-- <div class="device-info">
+        <h3><i class="fas fa-info-circle"></i> Device Information</h3>
+        <div class="detail-item">
+          <span class="label" title="Ubicación del dispositivo"><i class="fas fa-map-marker-alt"></i> Location:</span>
+          <span id="location-value" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Proyecto"><i class="fas fa-project-diagram"></i> Project:</span>
+          <span id="project-value" class="value">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="label" title="Red WiFi"><i class="fas fa-wifi"></i> WiFi SSID:</span>
+          <span id="wifi-ssid-value" class="value">-</span>
+        </div>
+      </div> -->
+      
+      <div class="chart-container" title="Gráfica que muestra la tendencia de movimientos a lo largo del tiempo">
+        <h3><i class="fas fa-chart-line"></i> Motion Timeline</h3>
+        <div class="chart-wrapper">
+          <canvas id="motionChart"></canvas>
+        </div>
+      </div>
+      
+      <div class="motion-history" title="Historial de eventos de movimiento recientes">
+        <h3><i class="fas fa-history"></i> Recent Motion Events</h3>
+        <div id="motion-history-list" class="history-list">
+          <div class="empty-history">No motion events recorded yet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New form card for sending manual data -->
+    <!-- Replace the existing manual data form with this updated version -->
+    <div class="card manual-data-container" title="Enviar datos manualmente al broker MQTT">
+      <div class="card-header">
+        <i class="fas fa-paper-plane"></i>
+        <h2>Send Manual Data</h2>
+      </div>
+      <form id="manual-data-form">
+        <!-- Update the topic selector in the form -->
+        <div class="topic-selector">
+          <label for="topic-selector" title="Seleccionar el tópico MQTT">
+            <i class="fas fa-tag"></i> Topic:
+          </label>
+          <select id="topic-selector" name="topic">
+            <option value="/class/IDGS11/2022371087/data">/class/IDGS11/2022371087/data</option>
+            <option value="/class/IDGS11/2022371087/motion">/class/IDGS11/2022371087/motion</option>
+            <option value="/class/IDGS11/2022371087/potency">/class/IDGS11/2022371087/potency</option>
+          </select>
+        </div>
+        
+        <div class="json-editor-container">
+          <label for="json-editor" title="Editor de JSON para datos personalizados">
+            <i class="fas fa-code"></i> JSON Data:
+          </label>
+          <textarea id="json-editor" class="json-editor" spellcheck="false"></textarea>
+          <div id="json-error" class="json-error"></div>
+          <button type="button" id="format-json-btn" class="json-format-btn" title="Formatear JSON">
+            <i class="fas fa-indent"></i> Format JSON
+          </button>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="send-btn" title="Enviar datos al broker MQTT">
+            <i class="fas fa-paper-plane"></i> Send Data
+          </button>
+          <button type="button" id="generate-random-btn" class="random-btn" title="Generar datos aleatorios">
+            <i class="fas fa-random"></i> Generate Sample
+          </button>
+        </div>
+        <div id="form-status" class="form-status"></div>
+      </form>
+    </div>
+
+    <div class="card disconnect-container" title="Información sobre clientes desconectados del broker MQTT">
+      <div class="card-header">
+        <i class="fas fa-plug"></i>
+        <h2>Disconnected Clients</h2>
+      </div>
+      <div class="disconnect-status">
+        <div class="disconnect-details" title="Detalles del último cliente desconectado">
+          <div class="detail-item">
+            <span class="label" title="Identificador único del cliente"><i class="fas fa-id-badge"></i> Client ID:</span>
+            <span id="client-id-value" class="value">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="label" title="Fecha y hora de la desconexión"><i class="fas fa-calendar-alt"></i> Timestamp:</span>
+            <span id="disconnect-timestamp-value" class="value">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="label" title="Mensaje informativo sobre la desconexión"><i class="fas fa-comment-alt"></i> Message:</span>
+            <span id="disconnect-message-value" class="value">-</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chart-container" title="Gráfica que muestra la tendencia de desconexiones a lo largo del tiempo">
+        <h3><i class="fas fa-chart-line"></i> Disconnections Timeline</h3>
+        <div class="chart-wrapper">
+          <canvas id="disconnectChart"></canvas>
+        </div>
+      </div>
+      
+      <div class="disconnect-history" title="Historial de eventos de desconexión recientes">
+        <h3><i class="fas fa-history"></i> Recent Disconnections</h3>
+        <div id="disconnect-history-list" class="history-list">
+          <div class="empty-history">No disconnection events recorded yet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
